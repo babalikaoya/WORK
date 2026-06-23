@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TrainWidget</class>
+ <widget class="QWidget" name="TrainWidget">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1300</width><height>720</height></rect></property>
+  <layout class="QHBoxLayout" name="mainHLayout">
+   <!-- 左侧控制面板 -->
+   <item>
+    <widget class="QScrollArea" name="scrollLeft">
+     <property name="minimumSize"><size><width>350</width><height>0</height></size></property>
+     <property name="maximumSize"><size><width>380</width><height>16777215</height></size></property>
+     <property name="widgetResizable"><bool>true</bool></property>
+     <widget class="QWidget" name="leftPanel">
+      <layout class="QVBoxLayout" name="leftLayout">
+       <!-- 数据配置 -->
+       <item><widget class="QGroupBox" name="groupData"><property name="title"><string>数据配置</string></property>
+        <layout class="QVBoxLayout">
+         <item><layout class="QHBoxLayout"><item><widget class="QLabel" name="lbData"><property name="text"><string>data.yaml:</string></property></widget></item><item><widget class="QLineEdit" name="txtDataPath"><property name="readOnly"><bool>true</bool></property></widget></item><item><widget class="QPushButton" name="btnSelectData"><property name="text"><string>浏览</string></property></widget></item></layout></item>
+         <item><layout class="QHBoxLayout"><item><widget class="QLabel" name="lbSplit"><property name="text"><string>数据集划分:</string></property></widget></item><item><widget class="QSlider" name="sliderSplit"><property name="orientation"><enum>Qt::Horizontal</enum></property></widget></item><item><widget class="QLabel" name="lblSplit"><property name="text"><string>80/20</string></property></widget></item></layout></item>
+        </layout></widget></item>
+       <!-- 模型配置 -->
+       <item><widget class="QGroupBox" name="groupModel"><property name="title"><string>模型配置</string></property>
+        <layout class="QVBoxLayout">
+         <item><layout class="QHBoxLayout"><item><widget class="QLabel" name="lbPretrained"><property name="text"><string>预训练:</string></property></widget></item><item><widget class="QComboBox" name="comboModel"/></item></layout></item>
+         <item><layout class="QHBoxLayout"><item><widget class="QLineEdit" name="txtPretrained"><property name="placeholderText"><string>或自定义pt路径</string></property></widget></item><item><widget class="QPushButton" name="btnSelectPretrained"><property name="text"><string>浏览</string></property></widget></item></layout></item>
+        </layout></widget></item>
+       <!-- 超参数 -->
+       <item><widget class="QGroupBox" name="groupParams"><property name="title"><string>超参数</string></property>
+        <layout class="QGridLayout" name="paramsGrid">
+         <item row="0" column="0"><widget class="QLabel" name="lbEpochs"><property name="text"><string>epochs:</string></property></widget></item>
+         <item row="0" column="1"><widget class="QSpinBox" name="spinEpochs"><property name="minimum"><number>1</number></property><property name="maximum"><number>1000</number></property></widget></item>
+         <item row="1" column="0"><widget class="QLabel" name="lbBatch"><property name="text"><string>batch:</string></property></widget></item>
+         <item row="1" column="1"><widget class="QSpinBox" name="spinBatch"><property name="minimum"><number>1</number></property><property name="maximum"><number>128</number></property></widget></item>
+         <item row="2" column="0"><widget class="QLabel" name="lbLR"><property name="text"><string>学习率:</string></property></widget></item>
+         <item row="2" column="1"><widget class="QDoubleSpinBox" name="spinLR"><property name="decimals"><number>4</number></property><property name="singleStep"><number>0.0001</number></property><property name="minimum"><double>0.0001</double></property><property name="maximum"><double>1.0000</double></property><property name="value"><double>0.001</double></property></widget></item>
+         <item row="3" column="0"><widget class="QLabel" name="lbOptimizer"><property name="text"><string>优化器:</string></property></widget></item>
+         <item row="3" column="1"><widget class="QComboBox" name="comboOptimizer"/></item>
+         <item row="4" column="0"><widget class="QLabel" name="lbImgsz"><property name="text"><string>imgsz:</string></property></widget></item>
+         <item row="4" column="1"><widget class="QSpinBox" name="spinImgsz"><property name="minimum"><number>320</number></property><property name="maximum"><number>1920</number></property></widget></item>
+         <item row="5" column="0"><widget class="QLabel" name="lbDevice"><property name="text"><string>device:</string></property></widget></item>
+         <item row="5" column="1"><widget class="QComboBox" name="comboDevice"/></item>
+         <item row="6" column="0"><widget class="QLabel" name="lbWorkers"><property name="text"><string>workers:</string></property></widget></item>
+         <item row="6" column="1"><widget class="QSpinBox" name="spinWorkers"><property name="minimum"><number>0</number></property><property name="maximum"><number>32</number></property></widget></item>
+        </layout></widget></item>
+       <!-- 输出 -->
+       <item><widget class="QGroupBox" name="groupOutput"><property name="title"><string>输出</string></property>
+        <layout class="QVBoxLayout">
+         <item><layout class="QHBoxLayout"><item><widget class="QLabel" name="lbProject"><property name="text"><string>保存目录:</string></property></widget></item><item><widget class="QLineEdit" name="txtProject"/></item><item><widget class="QPushButton" name="btnSelectProject"><property name="text"><string>浏览</string></property></widget></item></layout></item>
+        </layout></widget></item>
+       <!-- 命令预览 -->
+       <item><widget class="QGroupBox" name="groupCmd"><property name="title"><string>命令预览</string></property>
+        <layout class="QVBoxLayout"><item><widget class="QTextEdit" name="txtCommand"><property name="maximumHeight"><number>60</number></property><property name="readOnly"><bool>false</bool></property></widget></item></layout></widget></item>
+       <!-- 训练按钮 -->
+       <item><layout class="QHBoxLayout"><item><widget class="QPushButton" name="btnStart"><property name="text"><string>开始训练</string></property><property name="minimumHeight"><number>45</number></property></widget></item><item><widget class="QPushButton" name="btnStop"><property name="text"><string>停止</string></property><property name="enabled"><bool>false</bool></property><property name="minimumHeight"><number>45</number></property></widget></item></layout></item>
+       <item><widget class="QProgressBar" name="progressBar"/></item>
+       <item><widget class="QLabel" name="lblCurrentLoss"><property name="text"><string>等待训练...</string></property></widget></item>
+       <!-- 量化 -->
+       <item><widget class="QGroupBox" name="groupQuant"><property name="title"><string>模型量化</string></property>
+        <layout class="QVBoxLayout">
+         <item><layout class="QHBoxLayout"><item><widget class="QLineEdit" name="txtQuantModel"/></item><item><widget class="QPushButton" name="btnSelectQuantModel"><property name="text"><string>浏览</string></property></widget></item></layout></item>
+         <item><layout class="QHBoxLayout"><item><widget class="QLabel" name="lbFormat"><property name="text"><string>格式:</string></property></widget></item><item><widget class="QComboBox" name="comboExportFormat"/></item><item><widget class="QLabel" name="lbPrecision"><property name="text"><string>精度:</string></property></widget></item><item><widget class="QComboBox" name="comboQuantPrecision"/></item></layout></item>
+         <item><layout class="QHBoxLayout"><item><widget class="QLabel" name="lbQuantDev"><property name="text"><string>设备:</string></property></widget></item><item><widget class="QComboBox" name="comboQuantDevice"/></item></layout></item>
+         <item><layout class="QHBoxLayout"><item><widget class="QPushButton" name="btnQuantify"><property name="text"><string>开始量化</string></property></widget></item><item><widget class="QPushButton" name="btnStopQuant"><property name="text"><string>停止</string></property><property name="enabled"><bool>false</bool></property></widget></item></layout></item>
+        </layout></widget></item>
+       <item><widget class="QPushButton" name="btnSaveRecord"><property name="text"><string>保存训练记录到数据库</string></property></widget></item>
+       <item><spacer name="vSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <!-- 右侧：标签页 -->
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <widget class="QWidget" name="trainTab">
+      <attribute name="title"><string>训练日志</string></attribute>
+      <layout class="QVBoxLayout"><item><widget class="QTextEdit" name="txtTrainingLog"><property name="readOnly"><bool>true</bool></property></widget></item></layout>
+     </widget>
+     <widget class="QWidget" name="quantTab">
+      <attribute name="title"><string>量化日志</string></attribute>
+      <layout class="QVBoxLayout"><item><widget class="QTextEdit" name="txtQuantLog"><property name="readOnly"><bool>true</bool></property></widget></item></layout>
+     </widget>
+     <widget class="QWidget" name="metricsTab">
+      <attribute name="title"><string>性能指标</string></attribute>
+      <layout class="QVBoxLayout">
+       <item><widget class="QTableWidget" name="tableMetrics"><property name="columnCount"><number>2</number></property><attribute name="horizontalHeaderVisible"><bool>true</bool></attribute><column><property name="text"><string>指标</string></property></column><column><property name="text"><string>值</string></property></column></widget></item>
+       <item><layout class="QFormLayout"><item row="0"><widget class="QLabel" name="lbModelPathLabel"><property name="text"><string>模型路径:</string></property></widget></item><item row="0"><widget class="QLabel" name="lblModelPath"><property name="text"><string>-</string></property></widget></item><item row="1"><widget class="QLabel" name="lbTrainTimeLabel"><property name="text"><string>训练耗时:</string></property></widget></item><item row="1"><widget class="QLabel" name="lblTrainTime"><property name="text"><string>-</string></property></widget></item></layout></item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+</ui>

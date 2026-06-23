@@ -1,0 +1,40 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/WORK_autogen.dir/AutogenUsed.txt"
+  "CMakeFiles/WORK_autogen.dir/ParseCache.txt"
+  "WORK_autogen"
+  "CMakeFiles/WORK.dir/WORK_autogen/mocs_compilation.cpp.obj"
+  "CMakeFiles/WORK.dir/WORK_autogen/mocs_compilation.cpp.obj.d"
+  "CMakeFiles/WORK.dir/annotatewidget.cpp.obj"
+  "CMakeFiles/WORK.dir/annotatewidget.cpp.obj.d"
+  "CMakeFiles/WORK.dir/core/annotationmanager.cpp.obj"
+  "CMakeFiles/WORK.dir/core/annotationmanager.cpp.obj.d"
+  "CMakeFiles/WORK.dir/core/inferencemanager.cpp.obj"
+  "CMakeFiles/WORK.dir/core/inferencemanager.cpp.obj.d"
+  "CMakeFiles/WORK.dir/core/trainmanager.cpp.obj"
+  "CMakeFiles/WORK.dir/core/trainmanager.cpp.obj.d"
+  "CMakeFiles/WORK.dir/database/databasemanager.cpp.obj"
+  "CMakeFiles/WORK.dir/database/databasemanager.cpp.obj.d"
+  "CMakeFiles/WORK.dir/detectwidget.cpp.obj"
+  "CMakeFiles/WORK.dir/detectwidget.cpp.obj.d"
+  "CMakeFiles/WORK.dir/main.cpp.obj"
+  "CMakeFiles/WORK.dir/main.cpp.obj.d"
+  "CMakeFiles/WORK.dir/mainwindow.cpp.obj"
+  "CMakeFiles/WORK.dir/mainwindow.cpp.obj.d"
+  "CMakeFiles/WORK.dir/trainwidget.cpp.obj"
+  "CMakeFiles/WORK.dir/trainwidget.cpp.obj.d"
+  "CMakeFiles/WORK.dir/widgets/annotationrectitem.cpp.obj"
+  "CMakeFiles/WORK.dir/widgets/annotationrectitem.cpp.obj.d"
+  "CMakeFiles/WORK.dir/widgets/imageviewer.cpp.obj"
+  "CMakeFiles/WORK.dir/widgets/imageviewer.cpp.obj.d"
+  "WORK.exe"
+  "WORK.exe.manifest"
+  "WORK.pdb"
+  "WORK_autogen/mocs_compilation.cpp"
+  "WORK_autogen/timestamp"
+  "libWORK.dll.a"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/WORK.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()
